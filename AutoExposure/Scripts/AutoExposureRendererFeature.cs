@@ -170,7 +170,8 @@ public class AutoExposureRendererFeature : ScriptableRendererFeature {
 	        cmd.SetComputeIntParams(data.ComputeShader, Dims, data.Size.x, data.Size.y);
 	        cmd.SetComputeTextureParam(data.ComputeShader,0, Source, data.Texture);
             cmd.SetComputeBufferParam(data.ComputeShader,0, TempOut, data.Output);
-            cmd.DispatchCompute(data.ComputeShader,0, data.Size.y, 1, 1);
+            int groupCount = (data.Size.y + ThreadGroupSize - 1) / ThreadGroupSize;
+			cmd.DispatchCompute(data.ComputeShader, 0, groupCount, 1, 1);
             
             // I'm unsure if doing this async is necessary, but seems to give better results
             AsyncGPUReadback.Request(data.Output, OnCompleteReadBack);
