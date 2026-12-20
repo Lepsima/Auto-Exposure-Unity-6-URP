@@ -41,7 +41,9 @@ jobs:
 
       # Build a list of .meta files for future use
       - name: Track Package Meta Files
-        run: find "${{ env.packagePath }}/" -name \*.meta >> metaList
+        run: |
+          echo "${{ env.packagePath }}.meta" > metaList
+          find "${{ env.packagePath }}/" -name \*.meta >> metaList
 
       # Make a UnityPackage version of the Package for release
       - name: Create UnityPackage
@@ -50,11 +52,12 @@ jobs:
           package-path: ${{ env.unityPackage }}
           include-files: metaList
 
-      - name: Upload .unitypackageAutoExposureURP
+      - name: Upload .unitypackage
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.unityPackage }}
           path: ${{ env.unityPackage }}
+          if-no-files-found: error
 
       - name: Upload .zip
         uses: actions/upload-artifact@v4
