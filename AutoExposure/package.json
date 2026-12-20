@@ -1,0 +1,15 @@
+{
+  "name": "lepsima.autoexposure",
+  "displayName": "ASV2",
+  "version": "1.3.1",
+  "hideInEditor": false,
+  "description": "Auto Exposure URP",
+  "unity": "6000.0",
+  "author": {
+    "email": "lepsima@proton.me",
+    "name": "Lepsima",
+    "url": "https://github.com/Lepsima"
+  },
+  "changelogUrl": "https://github.com/Lepsima/Auto-Exposure-Unity-6-URP/releases",
+  "documentationUrl": "https://github.com/Lepsima/Auto-Exposure-Unity-6-URP"
+}
